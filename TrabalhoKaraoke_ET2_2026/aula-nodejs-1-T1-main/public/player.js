@@ -1,8 +1,9 @@
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 let musicaAtual = null;
+let idMusicaEmEdicao = null;
 
-// Elementos adaptados com os IDs exatos do seu index.html
+// Elementos adaptados com os IDs exatos do index.html
 const listaEl = document.getElementById('lista-musicas');
 const tituloEl = document.getElementById('nomeMusica');
 const artistaEl = document.getElementById('artista');
@@ -10,6 +11,7 @@ const tagEl = document.getElementById('tag');
 const letraEl = document.getElementById('letra');
 const contadorEl = document.getElementById('contador');
 const btnTocar = document.getElementById('btnTocar');
+const btnEditar = document.getElementById('btnEditar');
 
 // 1. Busca a lista de músicas do servidor
 async function carregarPlaylist() {
@@ -45,7 +47,8 @@ async function escolherMusica(id) {
     if (letraEl) letraEl.textContent = 'Clique em Tocar para iniciar...';
     if (contadorEl) contadorEl.textContent = '';
 
-    if (btnTocar) btnTocar.disabled = false;
+    if (btnTocar) btnTocar.disabled = false ;
+     if (btnEditar) btnEditar.disabled = false;
   } catch (erro) {
     console.error('Erro ao escolher música:', erro);
   }
@@ -79,10 +82,31 @@ if (btnTocar) {
 document.addEventListener('DOMContentLoaded', carregarPlaylist);
 
 
-// listener - public player.js
-
+// Formulário de cadastro e edição
 const formMusica = document.getElementById('form-musica');
 const mensagemCadastroEl = document.getElementById('mensagem-cadastro');
+const btnCancelarEdicao = document.getElementById('btnCancelarEdicao');
+const botaoEnviar = formMusica.querySelector('button[type="submit"]');
+
+btnEditar.addEventListener('click', () => {
+  if (!musicaAtual) return;
+
+  idMusicaEmEdicao = musicaAtual.id;
+  document.getElementById('nome-musica').value = musicaAtual.nome;
+  document.getElementById('artista-musica').value = musicaAtual.artista;
+
+  botaoEnviar.textContent = 'Salvar alterações';
+  btnCancelarEdicao.hidden = false;
+  mensagemCadastroEl.textContent = `Editando música ID ${musicaAtual.id}.`;
+});
+
+btnCancelarEdicao.addEventListener('click', () => {
+  idMusicaEmEdicao = null;
+  formMusica.reset();
+  botaoEnviar.textContent = 'Cadastrar música';
+  btnCancelarEdicao.hidden = true;
+  mensagemCadastroEl.textContent = '';
+});
 
 formMusica.addEventListener('submit', async (evento) => {
   evento.preventDefault();
