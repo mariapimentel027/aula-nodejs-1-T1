@@ -119,26 +119,40 @@ formMusica.addEventListener('submit', async (evento) => {
     return;
   }
 
+  const estaEditando = idMusicaEmEdicao !== null;
+  const url = estaEditando
+    ? `/api/musicas/${idMusicaEmEdicao}`
+    : '/api/musicas';
+  const metodo = estaEditando ? 'PUT' : 'POST';
+
   try {
-    const resposta = await fetch('/api/musicas', {
-      method: 'POST',
+    const resposta = await fetch(url, {
+      method: metodo,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ nome, artista })
     });
 
-    const musicaCriada = await resposta.json();
+    const musicaSalva = await resposta.json();
 
     if (!resposta.ok) {
-      throw new Error(musicaCriada.erro || 'Não foi possível cadastrar a música.');
+      throw new Error(
+        musicaSalva.erro || 'Não foi possível salvar a música.'
+      );
     }
 
-    mensagemCadastroEl.textContent =
-      `Música cadastrada! ID: ${musicaCriada.id}`;
+    const idSalvo = musicaSalva.id;
+    mensagemCadastroEl.textContent = estaEditando
+      ? `Música ID ${idSalvo} atualizada com sucesso.`
+      : `Música cadastrada! ID: ${idSalvo}`;
 
+    idMusicaEmEdicao = null;
     formMusica.reset();
+    botaoEnviar.textContent = 'Cadastrar música';
+    btnCancelarEdicao.hidden = true;
+
     await carregarPlaylist();
-    await escolherMusica(musicaCriada.id);
+    await escolherMusica(idSalvo);
   } catch (erro) {
-    mensagemCadastroEl.textContent = `Erro no cadastro: ${erro.message}`;
+    mensagemCadastroEl.textContent = `Erro ao salvar: ${erro.message}`;
   }
 });
