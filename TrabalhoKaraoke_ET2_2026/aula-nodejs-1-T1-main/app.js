@@ -52,9 +52,11 @@ app.post('/api/musicas', async (req, res) => {
 const nomeValidado = typeof nome === 'string' ? nome.trim() : '';
 const artistaValidado = typeof artista === 'string' ? artista.trim() : '';
 
-  if (!nome || !artista) {
-    return res.status(400).json({ erro: 'Campos obrigatórios: nome, artista' });
-  }
+if (!nomeValidado || !artistaValidado) {
+  return res.status(400).json({
+    erro: 'Nome e artista são obrigatórios e não podem ficar vazios.'
+  });
+}
 
   const novaMusica = await musicaDAO.inserir(nome, artista);
   res.status(201).json(novaMusica);
