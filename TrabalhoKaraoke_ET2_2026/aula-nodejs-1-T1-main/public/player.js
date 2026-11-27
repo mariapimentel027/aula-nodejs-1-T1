@@ -110,6 +110,50 @@ btnCancelarEdicao.addEventListener('click', () => {
   btnCancelarEdicao.hidden = true;
   mensagemCadastroEl.textContent = '';
 });
+btnExcluir.addEventListener('click', async () => {
+  if (!musicaAtual) return;
+
+  const confirmou = window.confirm(
+    `Deseja excluir "${musicaAtual.nome}" — ${musicaAtual.artista}?`
+  );
+
+  if (!confirmou) return;
+
+  try {
+    const resposta = await fetch(`/api/musicas/${musicaAtual.id}`, {
+      method: 'DELETE'
+    });
+
+    const resultado = await resposta.json();
+
+    if (!resposta.ok) {
+      throw new Error(resultado.erro || 'Não foi possível excluir a música.');
+    }
+
+    mensagemCadastroEl.textContent =
+      `Música "${resultado.musica.nome}" excluída com sucesso.`;
+
+    musicaAtual = null;
+    idMusicaEmEdicao = null;
+    formMusica.reset();
+    botaoEnviar.textContent = 'Cadastrar música';
+    btnCancelarEdicao.hidden = true;
+
+    tituloEl.textContent = 'Escolha uma música';
+    artistaEl.textContent = '';
+    tagEl.textContent = '';
+    letraEl.textContent = '';
+    contadorEl.textContent = '';
+
+    btnTocar.disabled = true;
+    btnEditar.disabled = true;
+    btnExcluir.disabled = true;
+
+    await carregarPlaylist();
+  } catch (erro) {
+    mensagemCadastroEl.textContent = `Erro ao excluir: ${erro.message}`;
+  }
+});
 
 formMusica.addEventListener('submit', async (evento) => {
   evento.preventDefault();
