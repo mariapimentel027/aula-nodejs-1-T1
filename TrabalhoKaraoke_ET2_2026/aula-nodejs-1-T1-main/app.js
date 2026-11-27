@@ -65,13 +65,21 @@ if (!nomeValidado || !artistaValidado) {
 // 4. PUT /api/musicas/:id -> Atualiza nome e artista de uma música existente
 app.put('/api/musicas/:id', async (req, res) => {
   const id = Number(req.params.id);
-  const { nome, artista } = req.body;
+  const { nome, artista } = req.body || {};
+  const nomeValidado = typeof nome === 'string' ? nome.trim() : '';
+  const artistaValidado = typeof artista === 'string' ? artista.trim() : '';
 
-  if (!nome || !artista) {
-    return res.status(400).json({ erro: 'Campos obrigatórios: nome, artista' });
+  if (!nomeValidado || !artistaValidado) {
+    return res.status(400).json({
+      erro: 'Nome e artista são obrigatórios e não podem ficar vazios.'
+    });
   }
 
-  const atualizada = await musicaDAO.atualizar(id, nomeValidado, artistaValidado);
+  const atualizada = await musicaDAO.atualizar(
+    id,
+    nomeValidado,
+    artistaValidado
+  );
 
   if (!atualizada) {
     return res.status(404).json({ erro: `Música com id ${id} não encontrada` });
