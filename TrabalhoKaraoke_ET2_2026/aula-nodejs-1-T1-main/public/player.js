@@ -41,14 +41,20 @@ async function escolherMusica(id) {
   try {
     const resposta = await fetch(`/api/musicas/${id}`);
     musicaAtual = await resposta.json();
+    const temPartes = Array.isArray(musicaAtual.partes)
+      && musicaAtual.partes.length > 0;
 
     if (tituloEl) tituloEl.textContent = musicaAtual.nome;
     if (artistaEl) artistaEl.textContent = musicaAtual.artista;
     if (tagEl) tagEl.textContent = '';
-    if (letraEl) letraEl.textContent = 'Clique em Tocar para iniciar...';
+    if (letraEl) {
+      letraEl.textContent = temPartes
+        ? 'Clique em Tocar para iniciar...'
+        : 'Esta música ainda não possui partes para tocar.';
+    }
     if (contadorEl) contadorEl.textContent = '';
 
-    if (btnTocar) btnTocar.disabled = false ;
+    if (btnTocar) btnTocar.disabled = !temPartes;
      if (btnEditar) btnEditar.disabled = false;
      if (btnExcluir) btnExcluir.disabled = false;
   } catch (erro) {
