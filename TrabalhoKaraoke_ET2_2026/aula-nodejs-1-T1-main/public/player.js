@@ -12,6 +12,7 @@ const letraEl = document.getElementById('letra');
 const contadorEl = document.getElementById('contador');
 const btnTocar = document.getElementById('btnTocar');
 const btnEditar = document.getElementById('btnEditar');
+const btnExcluir = document.getElementById('btnExcluir');
 
 // 1. Busca a lista de músicas do servidor
 async function carregarPlaylist() {
