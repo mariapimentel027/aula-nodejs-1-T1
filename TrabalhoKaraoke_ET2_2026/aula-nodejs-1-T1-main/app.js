@@ -48,7 +48,9 @@ app.get('/api/musicas/:id', async (req, res) => {
 
 // 3. POST /api/musicas -> Cria uma nova música
 app.post('/api/musicas', async (req, res) => {
-  const { nome, artista } = req.body;
+  const { nome, artista } = req.body || {};
+const nomeValidado = typeof nome === 'string' ? nome.trim() : '';
+const artistaValidado = typeof artista === 'string' ? artista.trim() : '';
 
   if (!nome || !artista) {
     return res.status(400).json({ erro: 'Campos obrigatórios: nome, artista' });
