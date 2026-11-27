@@ -58,7 +58,7 @@ if (!nomeValidado || !artistaValidado) {
   });
 }
 
-  const novaMusica = await musicaDAO.inserir(nome, artista);
+  const novaMusica = await musicaDAO.inserir(nomeValidado, artistaValidado);
   res.status(201).json(novaMusica);
 });
 
@@ -71,7 +71,7 @@ app.put('/api/musicas/:id', async (req, res) => {
     return res.status(400).json({ erro: 'Campos obrigatórios: nome, artista' });
   }
 
-  const atualizada = await musicaDAO.atualizar(id, nome, artista);
+  const atualizada = await musicaDAO.atualizar(id, nomeValidado, artistaValidado);
 
   if (!atualizada) {
     return res.status(404).json({ erro: `Música com id ${id} não encontrada` });
