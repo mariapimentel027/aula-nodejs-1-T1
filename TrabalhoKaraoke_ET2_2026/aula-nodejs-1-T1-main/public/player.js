@@ -50,9 +50,11 @@ async function escolherMusica(id) {
 
     if (btnTocar) btnTocar.disabled = false ;
      if (btnEditar) btnEditar.disabled = false;
+     if (btnExcluir) btnExcluir.disabled = false;
   } catch (erro) {
     console.error('Erro ao escolher música:', erro);
   }
+  
 }
 
 // 3. Toca as letras da música no palco
