@@ -78,6 +78,9 @@ if (btnTocar) {
 
 document.addEventListener('DOMContentLoaded', carregarPlaylist);
 
+
+// listener - public player.js
+
 const formMusica = document.getElementById('form-musica');
 const mensagemCadastroEl = document.getElementById('mensagem-cadastro');
 
