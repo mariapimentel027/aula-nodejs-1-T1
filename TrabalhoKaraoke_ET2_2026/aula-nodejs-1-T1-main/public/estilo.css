@@ -39,6 +39,55 @@ main {
     letter-spacing: 2px;
 }
 
+#form-musica {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+#form-musica label {
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+#form-musica input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background: #121212;
+    color: #eee;
+    font: inherit;
+}
+
+#form-musica input:focus {
+    outline: 2px solid #1db954;
+    border-color: transparent;
+}
+
+#form-musica button {
+    margin-top: 4px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #1db954;
+    color: #000;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#form-musica button:hover {
+    background: #1ed760;
+}
+
+#mensagem-cadastro {
+    margin-top: 12px;
+    color: #1db954;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
 #playlist li {
     list-style: none;
     padding: 10px 12px;
