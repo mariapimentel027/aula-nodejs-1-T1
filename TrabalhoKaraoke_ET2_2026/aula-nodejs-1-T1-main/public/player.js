@@ -200,6 +200,8 @@ formMusica.addEventListener('submit', async (evento) => {
     await carregarPlaylist();
     await escolherMusica(idSalvo);
   } catch (erro) {
-    mensagemCadastroEl.textContent = `Erro ao salvar: ${erro.message}`;
+    mensagemCadastroEl.textContent = erro instanceof TypeError
+      ? 'Falha de conexão com o servidor. Verifique a conexão e tente novamente.'
+      : `Erro ao salvar: ${erro.message}`;
   }
 });
