@@ -77,3 +77,41 @@ if (btnTocar) {
 }
 
 document.addEventListener('DOMContentLoaded', carregarPlaylist);
+
+const formMusica = document.getElementById('form-musica');
+const mensagemCadastroEl = document.getElementById('mensagem-cadastro');
+
+formMusica.addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+
+  const nome = document.getElementById('nome-musica').value.trim();
+  const artista = document.getElementById('artista-musica').value.trim();
+
+  if (!nome || !artista) {
+    mensagemCadastroEl.textContent = 'Preencha o nome e o artista.';
+    return;
+  }
+
+  try {
+    const resposta = await fetch('/api/musicas', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nome, artista })
+    });
+
+    const musicaCriada = await resposta.json();
+
+    if (!resposta.ok) {
+      throw new Error(musicaCriada.erro || 'Não foi possível cadastrar a música.');
+    }
+
+    mensagemCadastroEl.textContent =
+      `Música cadastrada! ID: ${musicaCriada.id}`;
+
+    formMusica.reset();
+    await carregarPlaylist();
+    await escolherMusica(musicaCriada.id);
+  } catch (erro) {
+    mensagemCadastroEl.textContent = `Erro no cadastro: ${erro.message}`;
+  }
+});
