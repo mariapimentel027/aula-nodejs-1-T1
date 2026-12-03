@@ -1,23 +1,13 @@
 {
   "name": "aula-nodejs-1-sexta",
   "version": "1.0.0",
-  "description": "Projeto para aprender Node.js",
-  "license": "ISC",
-  "author": "Elder Bernardi",
   "type": "commonjs",
-  "main": "index.js",
+  "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node app.js",
-    "teste": "echo SCRIPT de teste! ",
-    "seed:supabase": "node ./scripts/seedSupabase.js",
-    "karaoke": "node ./karaoke/player",
-    "dev": "node app"
+    "start": "node app.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.2",
-    "@supabase/server": "^1.8.0",
-    "chalk": "^4.1.2",
     "dotenv": "^18.0.9",
     "express": "^5.2.1"
   },
@@ -25,3 +15,4 @@
     "node": ">=20.0.0"
   }
 }
+
